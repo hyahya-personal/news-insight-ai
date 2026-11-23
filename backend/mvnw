@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if command -v mvn >/dev/null 2>&1; then
+  if [ -d "$SCRIPT_DIR/../../.m2repo" ]; then exec mvn -Dmaven.repo.local="$SCRIPT_DIR/../../.m2repo" "$@"; fi
+  exec mvn "$@"
+fi
+LOCAL_MAVEN="$SCRIPT_DIR/../../.tools/apache-maven-3.10.1/bin/mvn"
+if [ -x "$LOCAL_MAVEN" ]; then
+  if [ -d "$SCRIPT_DIR/../../.m2repo" ]; then exec "$LOCAL_MAVEN" -Dmaven.repo.local="$SCRIPT_DIR/../../.m2repo" "$@"; fi
+  exec "$LOCAL_MAVEN" "$@"
+fi
+printf '%s\n' 'Maven 3.9+ is required. Install Maven or use the locally installed tool at ~/workspace/.tools/apache-maven-3.10.1/bin/mvn.' >&2
+exit 127

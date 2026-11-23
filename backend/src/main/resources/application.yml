@@ -1,0 +1,27 @@
+server:
+  port: ${BACKEND_PORT:8080}
+spring:
+  application: { name: news-insight-ai }
+  config:
+    import: optional:file:.env[.properties]
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/news_insight}
+      database: ${MONGODB_DATABASE:news_insight}
+      auto-index-creation: true
+  jackson:
+    time-zone: UTC
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.show-details: when_authorized
+app:
+  news-provider: ${NEWS_PROVIDER:demo}
+  news-api-key: ${NEWS_API_KEY:}
+  news-api-base-url: ${NEWS_API_BASE_URL:https://newsapi.org/v2}
+  ai-provider: ${AI_PROVIDER:demo}
+  openai-api-key: ${OPENAI_API_KEY:}
+  openai-model: ${OPENAI_MODEL:gpt-4o-mini}
+  openai-base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  article-max-chars: ${ARTICLE_MAX_CHARS:16000}
+  article-fetch-timeout-ms: ${ARTICLE_FETCH_TIMEOUT_MS:8000}
